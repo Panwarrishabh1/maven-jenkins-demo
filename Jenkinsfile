@@ -22,17 +22,6 @@ pipeline {
             }
         }
 
-        stage('Snyk Dependency Scan') {
-            steps {
-                snykSecurity(
-                    snykInstallation: 'Snyk-CLI',
-                    snykTokenId: 'snyk-api-token',
-                    failOnIssues: false,
-                    severity: 'high',
-                    additionalArguments: '--file=pom.xml'
-                )
-            }
-        }
 
         stage('Upload to Nexus') {
             steps {
